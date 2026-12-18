@@ -24,7 +24,15 @@
       --success:#83c99a;
     }
 
-    * { box-sizing:border-box; margin:0; padding:0; }
+    * {
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html {
+      scroll-behavior:smooth;
+    }
 
     body {
       background:var(--bg);
@@ -33,9 +41,18 @@
       line-height:1.6;
     }
 
-    button,input { font:inherit; }
-    button { cursor:pointer; }
-    a { text-decoration:none; color:inherit; }
+    button,input {
+      font:inherit;
+    }
+
+    button {
+      cursor:pointer;
+    }
+
+    a {
+      text-decoration:none;
+      color:inherit;
+    }
 
     .container {
       width:min(1100px,90%);
@@ -65,7 +82,9 @@
       letter-spacing:-.7px;
     }
 
-    .brand span { color:var(--gold); }
+    .brand span {
+      color:var(--gold);
+    }
 
     .nav-links {
       display:flex;
@@ -74,7 +93,9 @@
       font-size:13px;
     }
 
-    .nav-links a:hover { color:var(--gold); }
+    .nav-links a:hover {
+      color:var(--gold);
+    }
 
     .btn {
       border:0;
@@ -93,7 +114,9 @@
       color:#17130b;
     }
 
-    .btn-gold:hover { background:var(--gold-light); }
+    .btn-gold:hover {
+      background:var(--gold-light);
+    }
 
     .btn-outline {
       background:transparent;
@@ -101,7 +124,9 @@
       color:var(--gold-light);
     }
 
-    .btn-outline:hover { background:rgba(213,180,106,.08); }
+    .btn-outline:hover {
+      background:rgba(213,180,106,.08);
+    }
 
     .btn:disabled {
       opacity:.5;
@@ -137,7 +162,9 @@
       margin-bottom:20px;
     }
 
-    .hero h1 span { color:var(--gold); }
+    .hero h1 span {
+      color:var(--gold);
+    }
 
     .hero p {
       max-width:550px;
@@ -152,9 +179,13 @@
       gap:12px;
     }
 
-    section { padding:70px 0; }
+    section {
+      padding:70px 0;
+    }
 
-    .section-heading { margin-bottom:30px; }
+    .section-heading {
+      margin-bottom:30px;
+    }
 
     .section-heading h2 {
       font-size:clamp(26px,4vw,35px);
@@ -224,8 +255,8 @@
 
     .account-grid {
       display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:20px;
+      grid-template-columns:minmax(0,650px);
+      justify-content:center;
     }
 
     .panel {
@@ -268,7 +299,9 @@
       background:rgba(213,180,106,.08);
     }
 
-    .field { margin-bottom:15px; }
+    .field {
+      margin-bottom:15px;
+    }
 
     .field label {
       display:block;
@@ -292,7 +325,9 @@
       border-color:var(--gold);
     }
 
-    .form-button { width:100%; }
+    .form-button {
+      width:100%;
+    }
 
     .message {
       display:none;
@@ -303,7 +338,9 @@
       overflow-wrap:anywhere;
     }
 
-    .message.show { display:block; }
+    .message.show {
+      display:block;
+    }
 
     .message.error {
       background:rgba(225,124,117,.1);
@@ -317,9 +354,13 @@
       border:1px solid rgba(131,201,154,.25);
     }
 
-    .account-view { display:none; }
+    .account-view {
+      display:none;
+    }
 
-    .account-view.visible { display:block; }
+    .account-view.visible {
+      display:block;
+    }
 
     .user-info {
       padding:18px;
@@ -339,26 +380,6 @@
       overflow-wrap:anywhere;
     }
 
-    .admin-panel { border-color:rgba(213,180,106,.3); }
-
-    .dashboard-box {
-      background:#111;
-      border:1px solid var(--border);
-      border-radius:6px;
-      padding:18px;
-      margin:18px 0;
-    }
-
-    .dashboard-box h4 {
-      color:var(--gold);
-      margin-bottom:7px;
-    }
-
-    .dashboard-box p {
-      color:var(--muted);
-      font-size:13px;
-    }
-
     .footer {
       padding:28px 0;
       color:var(--muted);
@@ -372,16 +393,38 @@
       gap:12px;
     }
 
-    .footer strong { color:var(--gold); }
+    .footer strong {
+      color:var(--gold);
+    }
 
     @media(max-width:700px) {
-      .nav { min-height:67px; }
-      .nav-links { display:none; }
-      .hero { padding:70px 0; }
-      .hero h1 { letter-spacing:-1.5px; }
-      section { padding:55px 0; }
-      .service-grid,.account-grid { grid-template-columns:1fr; }
-      .panel { padding:21px; }
+      .nav {
+        min-height:67px;
+      }
+
+      .nav-links {
+        display:none;
+      }
+
+      .hero {
+        padding:70px 0;
+      }
+
+      .hero h1 {
+        letter-spacing:-1.5px;
+      }
+
+      section {
+        padding:55px 0;
+      }
+
+      .service-grid {
+        grid-template-columns:1fr;
+      }
+
+      .panel {
+        padding:21px;
+      }
     }
   </style>
 </head>
@@ -390,7 +433,7 @@
 
 <header>
   <div class="container nav">
-    <a href="#" class="brand">VATAR <span>STORE.</span></a>
+    <a href="#home" class="brand">VATAR <span>STORE.</span></a>
 
     <nav class="nav-links">
       <a href="#home">Home</a>
@@ -403,6 +446,7 @@
 </header>
 
 <main>
+
   <section class="hero" id="home">
     <div class="container">
       <div class="eyebrow">Welcome to Vatar Store</div>
@@ -466,132 +510,98 @@
     <div class="container">
       <div class="section-heading">
         <div class="eyebrow">Account centre</div>
-        <h2>Access Your Account</h2>
-        <p>Choose the account area that applies to you.</p>
+        <h2>Customer Account</h2>
+        <p>Register a new account or sign in to continue.</p>
       </div>
 
       <div class="account-grid">
-
-        <!-- CUSTOMER AREA -->
-        <div class="panel" id="customerPanel">
-          <h3>Customer Portal</h3>
-          <p class="panel-description">
-            Register a new account or sign in to continue.
-          </p>
+        <div class="panel">
 
           <div id="customerForms">
             <div class="tabs">
               <button class="tab active" id="loginTab" type="button">
                 Login
               </button>
+
               <button class="tab" id="registerTab" type="button">
                 Register
               </button>
             </div>
 
             <form id="customerForm">
+
               <div class="field" id="nameField" hidden>
                 <label for="customerName">Full name</label>
-                <input id="customerName" type="text"
-                  autocomplete="name" placeholder="Enter your name">
+                <input
+                  id="customerName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Enter your name"
+                >
               </div>
 
               <div class="field">
                 <label for="customerEmail">Email address</label>
-                <input id="customerEmail" type="email"
-                  autocomplete="email" required placeholder="Enter your email">
+                <input
+                  id="customerEmail"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="Enter your email"
+                >
               </div>
 
               <div class="field">
                 <label for="customerPassword">Password</label>
-                <input id="customerPassword" type="password"
-                  autocomplete="current-password" required
-                  minlength="6" placeholder="At least 6 characters">
+                <input
+                  id="customerPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  minlength="6"
+                  placeholder="At least 6 characters"
+                >
               </div>
 
               <div id="customerMessage" class="message"></div>
 
-              <button class="btn btn-gold form-button" id="customerSubmit"
-                type="submit">
+              <button
+                class="btn btn-gold form-button"
+                id="customerSubmit"
+                type="submit"
+              >
                 Login to Account
               </button>
+
             </form>
           </div>
 
           <div class="account-view" id="customerView">
             <h3>Welcome!</h3>
+
             <div class="user-info">
               <small>Signed in as</small>
               <strong id="customerIdentity"></strong>
             </div>
+
             <p class="panel-description">
               Your customer account is active.
             </p>
-            <button class="btn btn-outline form-button"
-              id="customerLogout" type="button">
+
+            <button
+              class="btn btn-outline form-button"
+              id="customerLogout"
+              type="button"
+            >
               Sign Out
             </button>
           </div>
+
         </div>
-
-        <!-- ADMIN AREA -->
-        <div class="panel admin-panel" id="adminPanel">
-          <h3>Administrator Portal</h3>
-          <p class="panel-description">
-            Restricted access for authorised administrators only.
-          </p>
-
-          <div id="adminForms">
-            <form id="adminForm">
-              <div class="field">
-                <label for="adminEmail">Administrator email</label>
-                <input id="adminEmail" type="email"
-                  autocomplete="username" required
-                  placeholder="Enter administrator email">
-              </div>
-
-              <div class="field">
-                <label for="adminPassword">Password</label>
-                <input id="adminPassword" type="password"
-                  autocomplete="current-password" required
-                  placeholder="Enter password">
-              </div>
-
-              <div id="adminMessage" class="message"></div>
-
-              <button class="btn btn-gold form-button" id="adminSubmit"
-                type="submit">
-                Administrator Login
-              </button>
-            </form>
-          </div>
-
-          <div class="account-view" id="adminView">
-            <h3>Admin Dashboard</h3>
-
-            <div class="dashboard-box">
-              <h4>Administrator Access Granted</h4>
-              <p id="adminIdentity"></p>
-            </div>
-
-            <div class="dashboard-box">
-              <h4>Platform Status</h4>
-              <p>
-                Your administrator account is authenticated.
-                Additional management features will be added in later stages.
-              </p>
-            </div>
-
-            <button class="btn btn-outline form-button"
-              id="adminLogout" type="button">
-              Sign Out
-            </button>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="footer">
@@ -637,6 +647,7 @@
   const db = getFirestore(app);
 
   let customerMode = "login";
+  let registrationInProgress = false;
 
   const $ = (id) => document.getElementById(id);
 
@@ -653,23 +664,52 @@
 
   function friendlyError(error) {
     const errors = {
-      "auth/email-already-in-use": "This email already has an account.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Choose a stronger password with at least 6 characters.",
-      "auth/invalid-credential": "Email or password is incorrect.",
-      "auth/user-not-found": "No account was found with those details.",
-      "auth/wrong-password": "Email or password is incorrect.",
-      "auth/too-many-requests": "Too many attempts. Please try again later.",
-      "auth/network-request-failed": "Network error. Check your internet connection."
+      "auth/email-already-in-use":
+        "This email already has an account.",
+
+      "auth/invalid-email":
+        "Please enter a valid email address.",
+
+      "auth/weak-password":
+        "Choose a stronger password with at least 6 characters.",
+
+      "auth/invalid-credential":
+        "Email or password is incorrect.",
+
+      "auth/user-not-found":
+        "No account was found with those details.",
+
+      "auth/wrong-password":
+        "Email or password is incorrect.",
+
+      "auth/too-many-requests":
+        "Too many attempts. Please try again later.",
+
+      "auth/network-request-failed":
+        "Network error. Check your internet connection.",
+
+      "auth/operation-not-allowed":
+        "Email and password login is not enabled in Firebase.",
+
+      "auth/unauthorized-domain":
+        "This website domain is not authorised in Firebase."
     };
 
-    return errors[error.code] || "Something went wrong. Please try again.";
+    return errors[error.code] ||
+      error.message ||
+      "Something went wrong. Please try again.";
   }
 
-  function setLoading(buttonId, loading, normalText) {
-    const button = $(buttonId);
+  function setLoading(loading) {
+    const button = $("customerSubmit");
+
     button.disabled = loading;
-    button.textContent = loading ? "Please wait..." : normalText;
+
+    button.textContent = loading
+      ? "Please wait..."
+      : customerMode === "register"
+        ? "Create Customer Account"
+        : "Login to Account";
   }
 
   function showCustomer(user) {
@@ -683,17 +723,6 @@
     $("customerView").classList.remove("visible");
   }
 
-  function showAdmin(user) {
-    $("adminForms").style.display = "none";
-    $("adminView").classList.add("visible");
-    $("adminIdentity").textContent = user.email || "Administrator";
-  }
-
-  function hideAdmin() {
-    $("adminForms").style.display = "block";
-    $("adminView").classList.remove("visible");
-  }
-
   function setCustomerMode(mode) {
     customerMode = mode;
 
@@ -701,17 +730,25 @@
     $("registerTab").classList.toggle("active", mode === "register");
 
     $("nameField").hidden = mode !== "register";
+
     $("customerPassword").autocomplete =
       mode === "register" ? "new-password" : "current-password";
 
     $("customerSubmit").textContent =
-      mode === "register" ? "Create Customer Account" : "Login to Account";
+      mode === "register"
+        ? "Create Customer Account"
+        : "Login to Account";
 
     clearMessage("customerMessage");
   }
 
-  $("loginTab").addEventListener("click", () => setCustomerMode("login"));
-  $("registerTab").addEventListener("click", () => setCustomerMode("register"));
+  $("loginTab").addEventListener("click", () => {
+    setCustomerMode("login");
+  });
+
+  $("registerTab").addEventListener("click", () => {
+    setCustomerMode("register");
+  });
 
   $("customerForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -721,72 +758,149 @@
     const name = $("customerName").value.trim();
 
     if (customerMode === "register" && !name) {
-      showMessage("customerMessage", "Please enter your full name.");
+      showMessage(
+        "customerMessage",
+        "Please enter your full name."
+      );
       return;
     }
 
-    setLoading("customerSubmit", true, "");
+    clearMessage("customerMessage");
+    setLoading(true);
+
+    let newlyCreatedUser = null;
 
     try {
       if (customerMode === "register") {
+        registrationInProgress = true;
+
         const result = await createUserWithEmailAndPassword(
-          auth, email, password
-        );
-
-        await setDoc(doc(db, "users", result.user.uid), {
-          name,
+          auth,
           email,
-          role: "customer",
-          createdAt: serverTimestamp()
-        });
-
-        showMessage(
-          "customerMessage",
-          "Your account has been created successfully.",
-          "success"
+          password
         );
+
+        newlyCreatedUser = result.user;
+
+        await setDoc(
+          doc(db, "users", result.user.uid),
+          {
+            name: name,
+            email: email,
+            role: "customer",
+            createdAt: serverTimestamp()
+          }
+        );
+
+        registrationInProgress = false;
+
+        showCustomer(result.user);
+
       } else {
         const result = await signInWithEmailAndPassword(
-          auth, email, password
+          auth,
+          email,
+          password
         );
 
-        const profile = await getDoc(doc(db, "users", result.user.uid));
+        const profile = await getDoc(
+          doc(db, "users", result.user.uid)
+        );
 
-        if (!profile.exists() || profile.data().role !== "customer") {
+        if (
+          !profile.exists() ||
+          profile.data().role !== "customer"
+        ) {
           await signOut(auth);
-          throw new Error("Customer profile not found. Please contact support.");
+
+          throw new Error(
+            "Customer profile not found. Please contact support."
+          );
         }
 
         showCustomer(result.user);
       }
+
     } catch (error) {
-      showMessage("customerMessage", error.message.startsWith("Customer profile")
-        ? error.message
-        : friendlyError(error));
+      registrationInProgress = false;
+
+      if (newlyCreatedUser && auth.currentUser) {
+        try {
+          await signOut(auth);
+        } catch (logoutError) {
+          console.error(logoutError);
+        }
+      }
+
+      const message =
+        error.message.startsWith("Customer profile")
+          ? error.message
+          : friendlyError(error);
+
+      showMessage("customerMessage", message);
+
     } finally {
-      setLoading(
-        "customerSubmit",
-        false,
-        customerMode === "register"
-          ? "Create Customer Account"
-          : "Login to Account"
+      setLoading(false);
+    }
+  });
+
+  $("customerLogout").addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      clearMessage("customerMessage");
+      setCustomerMode("login");
+    } catch (error) {
+      showMessage(
+        "customerMessage",
+        friendlyError(error)
       );
     }
   });
 
-  $("adminForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
+  onAuthStateChanged(auth, async (user) => {
+    if (registrationInProgress) {
+      return;
+    }
 
-    const email = $("adminEmail").value.trim();
-    const password = $("adminPassword").value;
-
-    setLoading("adminSubmit", true, "");
+    if (!user) {
+      hideCustomer();
+      return;
+    }
 
     try {
-      const result = await signInWithEmailAndPassword(
-        auth, email, password
+      const profile = await getDoc(
+        doc(db, "users", user.uid)
       );
 
-      const adminDoc = await getDoc(
-        doc(db, "admins", result.user.uid)
-      
+      if (
+        profile.exists() &&
+        profile.data().role === "customer"
+      ) {
+        showCustomer(user);
+      } else {
+        await signOut(auth);
+        hideCustomer();
+
+        showMessage(
+          "customerMessage",
+          "Customer profile not found. Please contact support."
+        );
+      }
+
+    } catch (error) {
+      console.error("Customer verification error:", error);
+
+      hideCustomer();
+
+      showMessage(
+        "customerMessage",
+        "Unable to verify your account. Please refresh and try again."
+      );
+    }
+  });
+
+</script>
+
+</body>
+        </html>
+          
