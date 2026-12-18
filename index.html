@@ -2,431 +2,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101010">
-  <title>Vatar Store | Lagos Life</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg:#101010;
-      --surface:#191919;
-      --surface2:#222222;
-      --gold:#d5b46a;
-      --gold-light:#ead49b;
-      --text:#f5f3ed;
-      --muted:#a5a198;
-      --border:rgba(255,255,255,.09);
-      --danger:#e17c75;
-      --success:#83c99a;
-    }
-
-    * {
-      box-sizing:border-box;
-      margin:0;
-      padding:0;
-    }
-
-    html {
-      scroll-behavior:smooth;
-    }
-
-    body {
-      background:var(--bg);
-      color:var(--text);
-      font-family:"DM Sans",sans-serif;
-      line-height:1.6;
-    }
-
-    button,input {
-      font:inherit;
-    }
-
-    button {
-      cursor:pointer;
-    }
-
-    a {
-      text-decoration:none;
-      color:inherit;
-    }
-
-    .container {
-      width:min(1100px,90%);
-      margin:auto;
-    }
-
-    header {
-      position:sticky;
-      top:0;
-      z-index:20;
-      background:rgba(16,16,16,.97);
-      border-bottom:1px solid var(--border);
-    }
-
-    .nav {
-      min-height:74px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-    }
-
-    .brand {
-      font-family:"Manrope",sans-serif;
-      font-weight:800;
-      font-size:19px;
-      letter-spacing:-.7px;
-    }
-
-    .brand span {
-      color:var(--gold);
-    }
-
-    .nav-links {
-      display:flex;
-      gap:25px;
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .nav-links a:hover {
-      color:var(--gold);
-    }
-
-    .btn {
-      border:0;
-      border-radius:5px;
-      padding:12px 18px;
-      font-size:13px;
-      font-weight:700;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      transition:.2s;
-    }
-
-    .btn-gold {
-      background:var(--gold);
-      color:#17130b;
-    }
-
-    .btn-gold:hover {
-      background:var(--gold-light);
-    }
-
-    .btn-outline {
-      background:transparent;
-      border:1px solid rgba(213,180,106,.5);
-      color:var(--gold-light);
-    }
-
-    .btn-outline:hover {
-      background:rgba(213,180,106,.08);
-    }
-
-    .btn:disabled {
-      opacity:.5;
-      cursor:not-allowed;
-    }
-
-    .hero {
-      padding:90px 0 85px;
-      background:
-        radial-gradient(ellipse at 80% 20%,rgba(213,180,106,.12),transparent 40%),
-        #121212;
-      border-bottom:1px solid var(--border);
-    }
-
-    .eyebrow {
-      color:var(--gold);
-      font-size:11px;
-      font-weight:700;
-      text-transform:uppercase;
-      letter-spacing:2.5px;
-      margin-bottom:17px;
-    }
-
-    h1,h2,h3 {
-      font-family:"Manrope",sans-serif;
-    }
-
-    .hero h1 {
-      font-size:clamp(38px,7vw,65px);
-      line-height:1.12;
-      letter-spacing:-2px;
-      max-width:720px;
-      margin-bottom:20px;
-    }
-
-    .hero h1 span {
-      color:var(--gold);
-    }
-
-    .hero p {
-      max-width:550px;
-      color:var(--muted);
-      font-size:15px;
-      margin-bottom:28px;
-    }
-
-    .actions {
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-    }
-
-    section {
-      padding:70px 0;
-    }
-
-    .section-heading {
-      margin-bottom:30px;
-    }
-
-    .section-heading h2 {
-      font-size:clamp(26px,4vw,35px);
-      letter-spacing:-1px;
-      margin-bottom:8px;
-    }
-
-    .section-heading p {
-      color:var(--muted);
-      font-size:14px;
-      max-width:570px;
-    }
-
-    .notice {
-      border:1px solid rgba(213,180,106,.25);
-      background:rgba(213,180,106,.07);
-      border-radius:7px;
-      padding:20px;
-      margin-bottom:25px;
-    }
-
-    .notice h3 {
-      font-size:15px;
-      margin-bottom:5px;
-    }
-
-    .notice p {
-      font-size:13px;
-      color:var(--muted);
-    }
-
-    .service-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:17px;
-    }
-
-    .service-card {
-      padding:25px;
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:7px;
-    }
-
-    .service-number {
-      color:var(--gold);
-      font-size:12px;
-      letter-spacing:2px;
-      margin-bottom:18px;
-    }
-
-    .service-card h3 {
-      font-size:16px;
-      margin-bottom:8px;
-    }
-
-    .service-card p {
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .account-section {
-      background:#151515;
-      border-top:1px solid var(--border);
-      border-bottom:1px solid var(--border);
-    }
-
-    .account-grid {
-      display:grid;
-      grid-template-columns:minmax(0,650px);
-      justify-content:center;
-    }
-
-    .panel {
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:8px;
-      padding:27px;
-    }
-
-    .panel h3 {
-      font-size:19px;
-      margin-bottom:7px;
-    }
-
-    .panel-description {
-      color:var(--muted);
-      font-size:13px;
-      margin-bottom:20px;
-    }
-
-    .tabs {
-      display:flex;
-      gap:8px;
-      margin-bottom:20px;
-    }
-
-    .tab {
-      flex:1;
-      padding:10px;
-      border:1px solid var(--border);
-      background:transparent;
-      color:var(--muted);
-      border-radius:5px;
-      font-size:12px;
-    }
-
-    .tab.active {
-      border-color:var(--gold);
-      color:var(--gold);
-      background:rgba(213,180,106,.08);
-    }
-
-    .field {
-      margin-bottom:15px;
-    }
-
-    .field label {
-      display:block;
-      color:#d7d3ca;
-      font-size:12px;
-      margin-bottom:7px;
-    }
-
-    .field input {
-      width:100%;
-      padding:13px;
-      border-radius:5px;
-      background:#111;
-      border:1px solid #343434;
-      outline:none;
-      color:white;
-      font-size:14px;
-    }
-
-    .field input:focus {
-      border-color:var(--gold);
-    }
-
-    .form-button {
-      width:100%;
-    }
-
-    .message {
-      display:none;
-      padding:11px 13px;
-      border-radius:5px;
-      font-size:12px;
-      margin:13px 0;
-      overflow-wrap:anywhere;
-    }
-
-    .message.show {
-      display:block;
-    }
-
-    .message.error {
-      background:rgba(225,124,117,.1);
-      color:#f0a39d;
-      border:1px solid rgba(225,124,117,.25);
-    }
-
-    .message.success {
-      background:rgba(131,201,154,.1);
-      color:var(--success);
-      border:1px solid rgba(131,201,154,.25);
-    }
-
-    .account-view {
-      display:none;
-    }
-
-    .account-view.visible {
-      display:block;
-    }
-
-    .user-info {
-      padding:18px;
-      background:#111;
-      border:1px solid var(--border);
-      border-radius:6px;
-      margin:18px 0;
-    }
-
-    .user-info small {
-      color:var(--muted);
-      display:block;
-      margin-bottom:5px;
-    }
-
-    .user-info strong {
-      overflow-wrap:anywhere;
-    }
-
-    .footer {
-      padding:28px 0;
-      color:var(--muted);
-      font-size:12px;
-    }
-
-    .footer-inner {
-      display:flex;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:12px;
-    }
-
-    .footer strong {
-      color:var(--gold);
-    }
-
-    @media(max-width:700px) {
-      .nav {
-        min-height:67px;
-      }
-
-      .nav-links {
-        display:none;
-      }
-
-      .hero {
-        padding:70px 0;
-      }
-
-      .hero h1 {
-        letter-spacing:-1.5px;
-      }
-
-      section {
-        padding:55px 0;
-      }
-
-      .service-grid {
-        grid-template-columns:1fr;
-      }
-
-      .panel {
-        padding:21px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Vatar Store | Lagos Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#101010;
+  --surface:#191919;
+  --surface2:#222;
+  --gold:#d5b46a;
+  --gold-light:#ead49b;
+  --text:#f5f3ed;
+  --muted:#a5a198;
+  --border:rgba(255,255,255,.09);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  line-height:1.6;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
+.container {width:min(1100px,90%);margin:auto}
+
+header {
+  position:sticky;top:0;z-index:20;
+  background:rgba(16,16,16,.97);
+  border-bottom:1px solid var(--border);
+}
+.nav {
+  min-height:74px;display:flex;
+  align-items:center;justify-content:space-between;gap:20px;
+}
+.brand {
+  font-family:"Manrope",sans-serif;
+  font-weight:800;font-size:19px;letter-spacing:-.7px;
+}
+.brand span {color:var(--gold)}
+.nav-links {display:flex;gap:22px;color:var(--muted);font-size:13px}
+.nav-links a:hover {color:var(--gold)}
+
+.btn {
+  border:0;border-radius:5px;padding:12px 18px;
+  font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;
+  justify-content:center;transition:.2s;
+}
+.btn-gold {background:var(--gold);color:#17130b}
+.btn-gold:hover {background:var(--gold-light)}
+.btn-outline {
+  background:transparent;border:1px solid rgba(213,180,106,.5);
+  color:var(--gold-light);
+}
+.btn:disabled {opacity:.5;cursor:not-allowed}
+
+.hero {
+  padding:90px 0 85px;
+  background:radial-gradient(ellipse at 80% 20%,rgba(213,180,106,.12),transparent 40%),#121212;
+  border-bottom:1px solid var(--border);
+}
+.eyebrow {
+  color:var(--gold);font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:2.5px;margin-bottom:17px;
+}
+h1,h2,h3 {font-family:"Manrope",sans-serif}
+.hero h1 {
+  font-size:clamp(38px,7vw,65px);
+  line-height:1.12;letter-spacing:-2px;
+  max-width:720px;margin-bottom:20px;
+}
+.hero h1 span {color:var(--gold)}
+.hero p {max-width:550px;color:var(--muted);font-size:15px;margin-bottom:28px}
+.actions {display:flex;flex-wrap:wrap;gap:12px}
+
+section {padding:70px 0}
+.section-heading {margin-bottom:30px}
+.section-heading h2 {font-size:clamp(26px,4vw,35px);letter-spacing:-1px;margin-bottom:8px}
+.section-heading p {color:var(--muted);font-size:14px;max-width:570px}
+
+.notice {
+  border:1px solid rgba(213,180,106,.25);
+  background:rgba(213,180,106,.07);
+  border-radius:7px;padding:20px;margin-bottom:25px;
+}
+.notice h3 {font-size:15px;margin-bottom:5px}
+.notice p {font-size:13px;color:var(--muted)}
+
+.service-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.service-card {
+  padding:25px;background:var(--surface);
+  border:1px solid var(--border);border-radius:7px;
+}
+.service-number {color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:18px}
+.service-card h3 {font-size:16px;margin-bottom:8px}
+.service-card p {color:var(--muted);font-size:13px}
+
+/* Packages */
+.packages-section {background:#121212;border-top:1px solid var(--border)}
+.package-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.package-card {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:7px;padding:21px;
+  display:flex;flex-direction:column;min-height:190px;
+  transition:.2s;
+}
+.package-card:hover {
+  border-color:rgba(213,180,106,.6);
+  transform:translateY(-3px);
+}
+.package-card h3 {font-size:17px;margin-bottom:5px}
+.package-price {
+  color:var(--gold);font:800 23px "Manrope",sans-serif;
+  margin:10px 0 17px;
+}
+.package-card .btn {width:100%;margin-top:auto}
+.package-note {font-size:12px;color:var(--muted);margin-top:20px}
+.selected-package {
+  margin-top:22px;padding:20px;
+  background:var(--surface);border:1px solid var(--gold);
+  border-radius:7px;display:none;
+}
+.selected-package.visible {display:block}
+.selected-package h3 {margin-bottom:7px}
+.selected-package p {font-size:13px;color:var(--muted);margin-bottom:12px}
+
+.account-section {
+  background:#151515;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.account-grid {display:grid;grid-template-columns:minmax(0,650px);justify-content:center}
+.panel {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:27px;
+}
+.panel h3 {font-size:19px;margin-bottom:7px}
+.panel-description {color:var(--muted);font-size:13px;margin-bottom:20px}
+.tabs {display:flex;gap:8px;margin-bottom:20px}
+.tab {
+  flex:1;padding:10px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);border-radius:5px;font-size:12px;
+}
+.tab.active {
+  border-color:var(--gold);color:var(--gold);
+  background:rgba(213,180,106,.08);
+}
+.field {margin-bottom:15px}
+.field label {display:block;color:#d7d3ca;font-size:12px;margin-bottom:7px}
+.field input {
+  width:100%;padding:13px;border-radius:5px;
+  background:#111;border:1px solid #343434;
+  outline:none;color:white;font-size:14px;
+}
+.field input:focus {border-color:var(--gold)}
+.form-button {width:100%}
+.message {
+  display:none;padding:11px 13px;border-radius:5px;
+  font-size:12px;margin:13px 0;overflow-wrap:anywhere;
+}
+.message.show {display:block}
+.message.error {
+  background:rgba(225,124,117,.1);color:#f0a39d;
+  border:1px solid rgba(225,124,117,.25);
+}
+.message.success {
+  background:rgba(131,201,154,.1);color:#83c99a;
+  border:1px solid rgba(131,201,154,.25);
+}
+.account-view {display:none}
+.account-view.visible {display:block}
+.user-info {
+  padding:18px;background:#111;border:1px solid var(--border);
+  border-radius:6px;margin:18px 0;
+}
+.user-info small {color:var(--muted);display:block;margin-bottom:5px}
+.user-info strong {overflow-wrap:anywhere}
+.footer {padding:28px 0;color:var(--muted);font-size:12px}
+.footer-inner {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer strong {color:var(--gold)}
+
+@media(max-width:800px) {
+  .package-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px) {
+  .nav {min-height:67px}
+  .nav-links {display:none}
+  .hero {padding:70px 0}
+  .hero h1 {letter-spacing:-1.5px}
+  section {padding:55px 0}
+  .service-grid {grid-template-columns:1fr}
+  .panel {padding:21px}
+}
+@media(max-width:420px) {
+  .package-grid {grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
@@ -434,173 +215,189 @@
 <header>
   <div class="container nav">
     <a href="#home" class="brand">VATAR <span>STORE.</span></a>
-
     <nav class="nav-links">
       <a href="#home">Home</a>
       <a href="#services">Services</a>
+      <a href="#buy">Buy Packages</a>
       <a href="#account">Account</a>
     </nav>
-
     <a href="#account" class="btn btn-gold">My Account</a>
   </div>
 </header>
 
 <main>
 
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="eyebrow">Welcome to Vatar Store</div>
-
-      <h1>Your Lagos Life <span>Community Store.</span></h1>
-
-      <p>
-        A dedicated platform designed to make your Lagos Life
-        community experience organised, simple and convenient.
-      </p>
-
-      <div class="actions">
-        <a href="#services" class="btn btn-gold">Explore Store</a>
-        <a href="#account" class="btn btn-outline">Access Account</a>
-      </div>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow">Welcome to Vatar Store</div>
+    <h1>Your Lagos Life <span>Community Store.</span></h1>
+    <p>A dedicated platform designed to make your Lagos Life community experience organised, simple and convenient.</p>
+    <div class="actions">
+      <a href="#buy" class="btn btn-gold">Explore Packages</a>
+      <a href="#account" class="btn btn-outline">Access Account</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="services">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Our platform</div>
-        <h2>Explore the Store</h2>
-        <p>
-          A simple and organised experience for our customers.
-        </p>
-      </div>
-
-      <div class="notice">
-        <h3>Store services are being prepared</h3>
-        <p>
-          Real-money game currency sales and payment services are
-          not active. They will only be considered after the necessary
-          authorisation from the game operator.
-        </p>
-      </div>
-
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-number">01 / ACCOUNTS</div>
-          <h3>Customer Accounts</h3>
-          <p>Register and access your personal customer account.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-number">02 / ORDERS</div>
-          <h3>Order Management</h3>
-          <p>Our platform is being prepared for permitted order management.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-number">03 / SUPPORT</div>
-          <h3>Customer Support</h3>
-          <p>Find information and assistance about the platform.</p>
-        </article>
-      </div>
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Our platform</div>
+      <h2>Explore the Store</h2>
+      <p>A simple and organised experience for our customers.</p>
     </div>
-  </section>
 
-  <section class="account-section" id="account">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Account centre</div>
-        <h2>Customer Account</h2>
-        <p>Register a new account or sign in to continue.</p>
-      </div>
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-number">01 / ACCOUNTS</div>
+        <h3>Customer Accounts</h3>
+        <p>Register and access your personal customer account.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">02 / PACKAGES</div>
+        <h3>Topup Packages</h3>
+        <p>Browse the available package catalogue and select a package.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">03 / SUPPORT</div>
+        <h3>Customer Support</h3>
+        <p>Find information and assistance about the platform.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="account-grid">
-        <div class="panel">
+<section class="packages-section" id="buy">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Vatar Topup</div>
+      <h2>Choose Your Package</h2>
+      <p>Browse the available packages below.</p>
+    </div>
 
-          <div id="customerForms">
-            <div class="tabs">
-              <button class="tab active" id="loginTab" type="button">
-                Login
-              </button>
+    <div class="package-grid">
+      <article class="package-card">
+        <div class="service-number">PACKAGE 01</div>
+        <h3>1 Billion</h3>
+        <div class="package-price">₦200</div>
+        <button class="btn btn-gold" data-package="1 Billion" data-price="₦200">Select Package</button>
+      </article>
 
-              <button class="tab" id="registerTab" type="button">
-                Register
-              </button>
-            </div>
+      <article class="package-card">
+        <div class="service-number">PACKAGE 02</div>
+        <h3>50 Billion</h3>
+        <div class="package-price">₦1,000</div>
+        <button class="btn btn-gold" data-package="50 Billion" data-price="₦1,000">Select Package</button>
+      </article>
 
-            <form id="customerForm">
+      <article class="package-card">
+        <div class="service-number">PACKAGE 03</div>
+        <h3>100 Billion</h3>
+        <div class="package-price">₦1,200</div>
+        <button class="btn btn-gold" data-package="100 Billion" data-price="₦1,200">Select Package</button>
+      </article>
 
-              <div class="field" id="nameField" hidden>
-                <label for="customerName">Full name</label>
-                <input
-                  id="customerName"
-                  type="text"
-                  autocomplete="name"
-                  placeholder="Enter your name"
-                >
-              </div>
+      <article class="package-card">
+        <div class="service-number">PACKAGE 04</div>
+        <h3>250 Billion</h3>
+        <div class="package-price">₦1,500</div>
+        <button class="btn btn-gold" data-package="250 Billion" data-price="₦1,500">Select Package</button>
+      </article>
 
-              <div class="field">
-                <label for="customerEmail">Email address</label>
-                <input
-                  id="customerEmail"
-                  type="email"
-                  autocomplete="email"
-                  required
-                  placeholder="Enter your email"
-                >
-              </div>
+      <article class="package-card">
+        <div class="service-number">PACKAGE 05</div>
+        <h3>500 Billion</h3>
+        <div class="package-price">₦1,800</div>
+        <button class="btn btn-gold" data-package="500 Billion" data-price="₦1,800">Select Package</button>
+      </article>
 
-              <div class="field">
-                <label for="customerPassword">Password</label>
-                <input
-                  id="customerPassword"
-                  type="password"
-                  autocomplete="current-password"
-                  required
-                  minlength="6"
-                  placeholder="At least 6 characters"
-                >
-              </div>
+      <article class="package-card">
+        <div class="service-number">PACKAGE 06</div>
+        <h3>1 Trillion</h3>
+        <div class="package-price">₦2,000</div>
+        <button class="btn btn-gold" data-package="1 Trillion" data-price="₦2,000">Select Package</button>
+      </article>
 
-              <div id="customerMessage" class="message"></div>
+      <article class="package-card">
+        <div class="service-number">PACKAGE 07</div>
+        <h3>50 Trillion</h3>
+        <div class="package-price">₦3,500</div>
+        <button class="btn btn-gold" data-package="50 Trillion" data-price="₦3,500">Select Package</button>
+      </article>
 
-              <button
-                class="btn btn-gold form-button"
-                id="customerSubmit"
-                type="submit"
-              >
-                Login to Account
-              </button>
+      <article class="package-card">
+        <div class="service-number">PACKAGE 08</div>
+        <h3>100 Trillion</h3>
+        <div class="package-price">₦4,000</div>
+        <button class="btn btn-gold" data-package="100 Trillion" data-price="₦4,000">Select Package</button>
+      </article>
+    </div>
 
-            </form>
+    <div class="selected-package" id="selectedPackage" aria-live="polite">
+      <h3 id="selectedName">Package selected</h3>
+      <p id="selectedPrice"></p>
+      <p>Package selection is ready. Online ordering, payment and delivery have not been connected.</p>
+      <button class="btn btn-outline" id="clearPackage" type="button">Clear Selection</button>
+    </div>
+
+    <p class="package-note">
+      Package catalogue only. No payment will be collected and no delivery is promised through this page yet.
+    </p>
+  </div>
+</section>
+
+<section class="account-section" id="account">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Account centre</div>
+      <h2>Customer Account</h2>
+      <p>Register a new account or sign in to continue.</p>
+    </div>
+
+    <div class="account-grid">
+      <div class="panel">
+
+        <div id="customerForms">
+          <div class="tabs">
+            <button class="tab active" id="loginTab" type="button">Login</button>
+            <button class="tab" id="registerTab" type="button">Register</button>
           </div>
 
-          <div class="account-view" id="customerView">
-            <h3>Welcome!</h3>
-
-            <div class="user-info">
-              <small>Signed in as</small>
-              <strong id="customerIdentity"></strong>
+          <form id="customerForm">
+            <div class="field" id="nameField" hidden>
+              <label for="customerName">Full name</label>
+              <input id="customerName" type="text" autocomplete="name" placeholder="Enter your name">
             </div>
 
-            <p class="panel-description">
-              Your customer account is active.
-            </p>
+            <div class="field">
+              <label for="customerEmail">Email address</label>
+              <input id="customerEmail" type="email" autocomplete="email" required placeholder="Enter your email">
+            </div>
 
-            <button
-              class="btn btn-outline form-button"
-              id="customerLogout"
-              type="button"
-            >
-              Sign Out
-            </button>
-          </div>
+            <div class="field">
+              <label for="customerPassword">Password</label>
+              <input id="customerPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+            </div>
 
+            <div id="customerMessage" class="message"></div>
+            <button class="btn btn-gold form-button" id="customerSubmit" type="submit">Login to Account</button>
+          </form>
         </div>
+
+        <div class="account-view" id="customerView">
+          <h3>Welcome!</h3>
+          <div class="user-info">
+            <small>Signed in as</small>
+            <strong id="customerIdentity"></strong>
+          </div>
+          <p class="panel-description">Your customer account is active.</p>
+          <button class="btn btn-outline form-button" id="customerLogout" type="button">Sign Out</button>
+        </div>
+
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
@@ -613,294 +410,203 @@
 </footer>
 
 <script type="module">
-  import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    getDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDx-ohfSWUToxmJphfkeZ7qazjnMSKFF78",
-    authDomain: "vatar-store.firebaseapp.com",
-    projectId: "vatar-store",
-    storageBucket: "vatar-store.firebasestorage.app",
-    messagingSenderId: "190281836301",
-    appId: "1:190281836301:web:e9ba45307fb054936db244",
-    measurementId: "G-TYDHSKF2DJ"
+const firebaseConfig = {
+  apiKey: "AIzaSyDx-ohfSWUToxmJphfkeZ7qazjnMSKFF78",
+  authDomain: "vatar-store.firebaseapp.com",
+  projectId: "vatar-store",
+  storageBucket: "vatar-store.firebasestorage.app",
+  messagingSenderId: "190281836301",
+  appId: "1:190281836301:web:e9ba45307fb054936db244",
+  measurementId: "G-TYDHSKF2DJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let customerMode = "login";
+let registrationInProgress = false;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type = "error") {
+  const box = $(id);
+  box.textContent = message;
+  box.className = "message show " + type;
+}
+
+function clearMessage(id) {
+  $(id).textContent = "";
+  $(id).className = "message";
+}
+
+function friendlyError(error) {
+  const errors = {
+    "auth/email-already-in-use":"This email already has an account.",
+    "auth/invalid-email":"Please enter a valid email address.",
+    "auth/weak-password":"Choose a stronger password with at least 6 characters.",
+    "auth/invalid-credential":"Email or password is incorrect.",
+    "auth/user-not-found":"No account was found with those details.",
+    "auth/wrong-password":"Email or password is incorrect.",
+    "auth/too-many-requests":"Too many attempts. Please try again later.",
+    "auth/network-request-failed":"Network error. Check your internet connection.",
+    "auth/operation-not-allowed":"Email and password login is not enabled in Firebase.",
+    "auth/unauthorized-domain":"This website domain is not authorised in Firebase."
   };
+  return errors[error.code] || error.message || "Something went wrong. Please try again.";
+}
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+function setLoading(loading) {
+  const button = $("customerSubmit");
+  button.disabled = loading;
+  button.textContent = loading ? "Please wait..." :
+    customerMode === "register" ? "Create Customer Account" : "Login to Account";
+}
 
-  let customerMode = "login";
-  let registrationInProgress = false;
+function showCustomer(user) {
+  $("customerForms").style.display = "none";
+  $("customerView").classList.add("visible");
+  $("customerIdentity").textContent = user.email || "Customer";
+}
 
-  const $ = (id) => document.getElementById(id);
+function hideCustomer() {
+  $("customerForms").style.display = "block";
+  $("customerView").classList.remove("visible");
+}
 
-  function showMessage(id, message, type = "error") {
-    const box = $(id);
-    box.textContent = message;
-    box.className = "message show " + type;
+function setCustomerMode(mode) {
+  customerMode = mode;
+  $("loginTab").classList.toggle("active", mode === "login");
+  $("registerTab").classList.toggle("active", mode === "register");
+  $("nameField").hidden = mode !== "register";
+  $("customerPassword").autocomplete = mode === "register" ? "new-password" : "current-password";
+  $("customerSubmit").textContent = mode === "register" ? "Create Customer Account" : "Login to Account";
+  clearMessage("customerMessage");
+}
+
+$("loginTab").addEventListener("click", () => setCustomerMode("login"));
+$("registerTab").addEventListener("click", () => setCustomerMode("register"));
+
+$("customerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = $("customerEmail").value.trim();
+  const password = $("customerPassword").value;
+  const name = $("customerName").value.trim();
+
+  if (customerMode === "register" && !name) {
+    showMessage("customerMessage", "Please enter your full name.");
+    return;
   }
 
-  function clearMessage(id) {
-    $(id).textContent = "";
-    $(id).className = "message";
-  }
+  clearMessage("customerMessage");
+  setLoading(true);
 
-  function friendlyError(error) {
-    const errors = {
-      "auth/email-already-in-use":
-        "This email already has an account.",
+  let newlyCreatedUser = null;
 
-      "auth/invalid-email":
-        "Please enter a valid email address.",
+  try {
+    if (customerMode === "register") {
+      registrationInProgress = true;
 
-      "auth/weak-password":
-        "Choose a stronger password with at least 6 characters.",
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      newlyCreatedUser = result.user;
 
-      "auth/invalid-credential":
-        "Email or password is incorrect.",
+      await setDoc(doc(db, "users", result.user.uid), {
+        name,
+        email,
+        role: "customer",
+        createdAt: serverTimestamp()
+      });
 
-      "auth/user-not-found":
-        "No account was found with those details.",
-
-      "auth/wrong-password":
-        "Email or password is incorrect.",
-
-      "auth/too-many-requests":
-        "Too many attempts. Please try again later.",
-
-      "auth/network-request-failed":
-        "Network error. Check your internet connection.",
-
-      "auth/operation-not-allowed":
-        "Email and password login is not enabled in Firebase.",
-
-      "auth/unauthorized-domain":
-        "This website domain is not authorised in Firebase."
-    };
-
-    return errors[error.code] ||
-      error.message ||
-      "Something went wrong. Please try again.";
-  }
-
-  function setLoading(loading) {
-    const button = $("customerSubmit");
-
-    button.disabled = loading;
-
-    button.textContent = loading
-      ? "Please wait..."
-      : customerMode === "register"
-        ? "Create Customer Account"
-        : "Login to Account";
-  }
-
-  function showCustomer(user) {
-    $("customerForms").style.display = "none";
-    $("customerView").classList.add("visible");
-    $("customerIdentity").textContent = user.email || "Customer";
-  }
-
-  function hideCustomer() {
-    $("customerForms").style.display = "block";
-    $("customerView").classList.remove("visible");
-  }
-
-  function setCustomerMode(mode) {
-    customerMode = mode;
-
-    $("loginTab").classList.toggle("active", mode === "login");
-    $("registerTab").classList.toggle("active", mode === "register");
-
-    $("nameField").hidden = mode !== "register";
-
-    $("customerPassword").autocomplete =
-      mode === "register" ? "new-password" : "current-password";
-
-    $("customerSubmit").textContent =
-      mode === "register"
-        ? "Create Customer Account"
-        : "Login to Account";
-
-    clearMessage("customerMessage");
-  }
-
-  $("loginTab").addEventListener("click", () => {
-    setCustomerMode("login");
-  });
-
-  $("registerTab").addEventListener("click", () => {
-    setCustomerMode("register");
-  });
-
-  $("customerForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const email = $("customerEmail").value.trim();
-    const password = $("customerPassword").value;
-    const name = $("customerName").value.trim();
-
-    if (customerMode === "register" && !name) {
-      showMessage(
-        "customerMessage",
-        "Please enter your full name."
-      );
-      return;
-    }
-
-    clearMessage("customerMessage");
-    setLoading(true);
-
-    let newlyCreatedUser = null;
-
-    try {
-      if (customerMode === "register") {
-        registrationInProgress = true;
-
-        const result = await createUserWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
-
-        newlyCreatedUser = result.user;
-
-        await setDoc(
-          doc(db, "users", result.user.uid),
-          {
-            name: name,
-            email: email,
-            role: "customer",
-            createdAt: serverTimestamp()
-          }
-        );
-
-        registrationInProgress = false;
-
-        showCustomer(result.user);
-
-      } else {
-        const result = await signInWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
-
-        const profile = await getDoc(
-          doc(db, "users", result.user.uid)
-        );
-
-        if (
-          !profile.exists() ||
-          profile.data().role !== "customer"
-        ) {
-          await signOut(auth);
-
-          throw new Error(
-            "Customer profile not found. Please contact support."
-          );
-        }
-
-        showCustomer(result.user);
-      }
-
-    } catch (error) {
       registrationInProgress = false;
+      showCustomer(result.user);
 
-      if (newlyCreatedUser && auth.currentUser) {
-        try {
-          await signOut(auth);
-        } catch (logoutError) {
-          console.error(logoutError);
-        }
-      }
+    } else {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      const profile = await getDoc(doc(db, "users", result.user.uid));
 
-      const message =
-        error.message.startsWith("Customer profile")
-          ? error.message
-          : friendlyError(error);
-
-      showMessage("customerMessage", message);
-
-    } finally {
-      setLoading(false);
-    }
-  });
-
-  $("customerLogout").addEventListener("click", async () => {
-    try {
-      await signOut(auth);
-      clearMessage("customerMessage");
-      setCustomerMode("login");
-    } catch (error) {
-      showMessage(
-        "customerMessage",
-        friendlyError(error)
-      );
-    }
-  });
-
-  onAuthStateChanged(auth, async (user) => {
-    if (registrationInProgress) {
-      return;
-    }
-
-    if (!user) {
-      hideCustomer();
-      return;
-    }
-
-    try {
-      const profile = await getDoc(
-        doc(db, "users", user.uid)
-      );
-
-      if (
-        profile.exists() &&
-        profile.data().role === "customer"
-      ) {
-        showCustomer(user);
-      } else {
+      if (!profile.exists() || profile.data().role !== "customer") {
         await signOut(auth);
-        hideCustomer();
-
-        showMessage(
-          "customerMessage",
-          "Customer profile not found. Please contact support."
-        );
+        throw new Error("Customer profile not found. Please contact support.");
       }
 
-    } catch (error) {
-      console.error("Customer verification error:", error);
-
-      hideCustomer();
-
-      showMessage(
-        "customerMessage",
-        "Unable to verify your account. Please refresh and try again."
-      );
+      showCustomer(result.user);
     }
-  });
 
-</script>
+  } catch (error) {
+    registrationInProgress = false;
 
-</body>
-        </html>
-          
+    if (newlyCreatedUser && auth.currentUser) {
+      try { await signOut(auth); } catch (logoutError) { console.error(logoutError); }
+    }
+
+    const message = error.message.startsWith("Customer profile")
+      ? error.message : friendlyError(error);
+
+    showMessage("customerMessage", message);
+
+  } finally {
+    setLoading(false);
+  }
+});
+
+$("customerLogout").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    clearMessage("customerMessage");
+    setCustomerMode("login");
+  } catch (error) {
+    showMessage("customerMessage", friendlyError(error));
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if (registrationInProgress) return;
+
+  if (!user) {
+    hideCustomer();
+    return;
+  }
+
+  try {
+    const profile = await getDoc(doc(db, "users", user.uid));
+
+    if (profile.exists() && profile.data().role === "customer") {
+      showCustomer(user);
+    } else {
+      await signOut(auth);
+      hideCustomer();
+      showMessage("customerMessage", "Customer profile not found. Please contact support.");
+    }
+
+  } catch (error) {
+    console.error("Customer verification error:", error);
+    hideCustomer();
+    showMessage("customerMessage", "Unable to verify your account. Please refresh and try again.");
+  }
+});
+
+/* Package selection */
+document.querySelectorAll("[data-package]").forEach(button => {
+  button.addEventListener("click", () => {
+    $("selectedName").textContent = button.dataset.package;
+    $("selectedPrice").textContent = "Package price: " + button.dataset.price;
+    $("selectedPackage").classList.add(
