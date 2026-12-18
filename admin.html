@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vatar Store | Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px
+}
+.container{
+ width:100%;max-width:440px;background:#151515;
+ border:1px solid #765b20;border-radius:16px;
+ padding:30px;box-shadow:0 15px 45px #000
+}
+.logo{color:#e5bd62;font-size:27px;font-weight:bold}
+.tag{color:#aaa;font-size:13px;margin:8px 0 25px}
+h2{font-size:21px;margin-bottom:8px}
+p{color:#aaa;font-size:14px;line-height:1.6}
+input{
+ width:100%;padding:14px;margin:9px 0;
+ background:#090909;border:1px solid #444;
+ border-radius:8px;color:white;font-size:15px
+}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ background:#d6ad51;color:#111;border:0;
+ border-radius:8px;font-weight:bold;font-size:15px;
+ cursor:pointer
+}
+button.secondary{background:#292929;color:white}
+#dashboard,#login{display:none}
+.message{font-size:13px;margin-top:15px;line-height:1.5}
+.gold{color:#e5bd62}
+</style>
+</head>
+<body>
+
+<div class="container">
+ <div class="logo">VATAR STORE</div>
+ <div class="tag">PRIVATE ADMINISTRATION PORTAL</div>
+
+ <section id="login">
+  <h2>Administrator Login</h2>
+  <p>Authorized administrators only. Sign in with your approved account.</p>
+  <form id="loginForm">
+   <input id="email" type="email" placeholder="Administrator email" required>
+   <input id="password" type="password" placeholder="Password" required>
+   <button id="loginButton" type="submit">Secure Login</button>
+  </form>
+  <div class="message" id="message"></div>
+ </section>
+
+ <section id="dashboard">
+  <h2>Welcome, Administrator</h2>
+  <p>You have been verified and granted administrator access.</p>
+  <p class="gold" id="adminEmail"></p>
+  <p>Your private Vatar Store administration area is ready.</p>
+  <button class="secondary" id="logoutButton">Log Out</button>
+ </section>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore,doc,getDoc
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDx-ohfSWUToxmJphfkeZ7qazjnMSKFF78",
+ authDomain: "vatar-store.firebaseapp.com",
+ projectId: "vatar-store",
+ storageBucket: "vatar-store.firebasestorage.app",
+ messagingSenderId: "190281836301",
+ appId: "1:190281836301:web:e9ba45307fb054936db244",
+ measurementId: "G-TYDHSKF2DJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+function showLogin(text=""){
+ login.style.display="block";
+ dashboard.style.display="none";
+ message.textContent=text;
+}
+
+function showDashboard(user){
+ login.style.display="none";
+ dashboard.style.display="block";
+ document.getElementById("adminEmail").textContent=user.email;
+}
+
+async function verifyAdmin(user){
+ const adminRef=doc(db,"admins",user.uid);
+ const adminSnap=await getDoc(adminRef);
+
+ if(adminSnap.exists() && adminSnap.data().active===true){
+  showDashboard(user);
+  return true;
+ }
+
+ await signOut(auth);
+ showLogin("Access denied. This account is not an approved administrator.");
+ return false;
+}
+
+document.getElementById("loginForm").addEventListener("submit",async(e)=>{
+ e.preventDefault();
+
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
+ button.textContent="Verifying...";
+
+ try{
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  await verifyAdmin(result.user);
+
+ }catch(error){
+  showLogin("Login failed. Check your details and try again.");
+ }finally{
+  button.disabled=false;
+  button.textContent="Secure Login";
+ }
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ await signOut(auth);
+ showLogin("You have logged out.");
+});
+
+onAuthStateChanged(auth,async(user)=>{
+ if(!user){
+  showLogin();
+  return;
+ }
+ try{
+  await verifyAdmin(user);
+ }catch(error){
+  await signOut(auth);
+  showLogin("Unable to verify administrator access.");
+ }
+});
+</script>
+</body>
+</html>
